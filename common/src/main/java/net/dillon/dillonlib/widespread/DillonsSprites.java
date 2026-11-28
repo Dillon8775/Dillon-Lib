@@ -15,4 +15,5 @@ public class DillonsSprites {
     public static final Identifier DILLONLIB_LOGO = dillonLibIdentifier("icon/logo");
     public static final Identifier UPDATE_AVAILABLE = Identifier.withDefaultNamespace("icon/trial_available");
     public static final Identifier CHECKMARK = Identifier.withDefaultNamespace("icon/checkmark");
+    public static final Identifier BUG = Identifier.withDefaultNamespace("pause_menu/bug");
 }
