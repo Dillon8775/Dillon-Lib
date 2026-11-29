@@ -34,7 +34,7 @@ public abstract class TitleScreenMixin extends Screen {
     @Expression("numberOfButtons = ?")
     @Inject(method = "init", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
     private void adjustAmountOfIconButtons(CallbackInfo ci, @Local(name = "numberOfButtons") LocalIntRef numberOfButtons) {
-        if (!DillonLibOptions.getLibInstance().core().dillonsModsButton) {
+        if (!DillonLibOptions.getLibInstance().core().modsButton) {
             return;
         }
 
@@ -46,7 +46,7 @@ public abstract class TitleScreenMixin extends Screen {
      */
     @Inject(method = "init", at = @At("TAIL"), locals = LocalCapture.CAPTURE_FAILEXCEPTION)
     private void addButtonsAndWarning(CallbackInfo ci, int copyrightWidth, int copyrightX, int spacing, int topPos, int numberOfButtons, int currentButton, SpriteIconButton language, SpriteIconButton accessibility) {
-        if (!DillonLibOptions.getLibInstance().core().dillonsModsButton) {
+        if (!DillonLibOptions.getLibInstance().core().modsButton) {
             return;
         }
 

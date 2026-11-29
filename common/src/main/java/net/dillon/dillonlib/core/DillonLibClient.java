@@ -7,6 +7,7 @@ import net.dillon.dillonlib.client.command.ClientCommandFeedback;
 import net.dillon.dillonlib.client.command.ReloadConfigCommand;
 import net.dillon.dillonlib.client.component.PlatformMenuButton;
 import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
+import net.dillon.dillonlib.client.config.ConfigurationScreen;
 import net.dillon.dillonlib.client.screen.DillonsModsScreen;
 import net.dillon.dillonlib.factory.ClientFactories;
 import net.dillon.dillonlib.platform.Platforms;
@@ -42,6 +43,10 @@ public final class DillonLibClient {
      */
     public static void cInitialize() {
         DillonLibClient.clientInitializers().forEach(Runnable::run);
+
+        if (DillonLibModConfigLibs.isYaclLoaded()) {
+            YaclOneConfigBridge.createInitialParseBridge(DillonLibMain.MOD_ID, ConfigurationScreen::configScreen);
+        }
 
         int clientPlatforms = Platforms.forEachClientPlatform(clientModPlatform -> {
             if (!clientModPlatform.modId().equals(DillonLibMain.MOD_ID)) {

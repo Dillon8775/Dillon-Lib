@@ -25,6 +25,10 @@ public class DoneButtonBuilder implements ComponentBuilder<AbstractWidget>, Tool
         this.screen = screen;
     }
 
+    public static AbstractWidget buildBasic(Screen screen) {
+        return builder(screen).build();
+    }
+
     public static DoneButtonBuilder builder(Screen screen) {
         return new DoneButtonBuilder(screen);
     }

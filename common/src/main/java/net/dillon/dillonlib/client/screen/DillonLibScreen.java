@@ -67,6 +67,13 @@ public abstract class DillonLibScreen extends Screen implements WidgetsImpl {
     }
 
     /**
+     * @return the default button width for your convenience.
+     */
+    protected int defaultButtonWidth() {
+        return 150;
+    }
+
+    /**
      * Initializes widget data.
      */
     @Override

@@ -29,20 +29,15 @@ public final class DillonLibMixinPluginUtil extends MixinPluginUtil {
                         PredicateEntry.fabricAndNeoForge(
                                 "client.%sOptionInstanceMixin"
                         ),
-                        !Platforms.shouldApplyFullBright() || !DillonLibOptions.getLibInstance().core().applyFullBrightIfRequired,
-                        "FullBright is not enabled."
-                ),
-                PredicateEntry.ofDebug(
-                        PredicateEntry.single("client.fix.screen.DebugOptionsScreenMixin"),
-                        !DillonLibOptions.getLibInstance().factories().applyDebugOptionsScreenFix,
-                        "apply_debug_options_screen_fix is disabled."
+                        !Platforms.shouldApplyFullBright() || !DillonLibOptions.getLibInstance().factories().applyFullBrightIfRequired,
+                        "FullBright feature not found"
                 ),
                 PredicateEntry.ofInfo(
                         PredicateEntry.single("client.FabricOldSodiumConfigBuilderMixin"),
                         !Platforms.shouldApplyFullBright()
                                 || !DillonLibModReferences.isModLoaded(DillonLibModReferences.SODIUM)
                                 || DillonLibModReferences.isVersionPresent(DillonLibModReferences.SODIUM),
-                        "FullBright is not enabled, or old Sodium is not loaded."
+                        "FullBright feature not found, or old Sodium is not loaded"
                 )
         );
     }

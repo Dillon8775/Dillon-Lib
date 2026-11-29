@@ -44,7 +44,7 @@ public class FocusableTextWidgetMixin extends MultiLineTextWidget implements Foc
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClicked) {
         if (hasUpdate) {
-            openLink(getScreen(), updateLink, false);
+            openLink(getScreen(), updateLink);
         }
 
         return super.mouseClicked(event, doubleClicked);

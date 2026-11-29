@@ -16,13 +16,12 @@ public class DillonLibOptions {
     }
 
     public static class Core {
-        public boolean dillonsModsButton = true;
+        public boolean modsButton = true;
         public boolean checkForUpdates = true;
-        public boolean applyFullBrightIfRequired = true;
     }
 
     public static class Factories {
-        public boolean applyDebugOptionsScreenFix = true;
+        public boolean applyFullBrightIfRequired = true;
     }
 
     /**

@@ -5,6 +5,10 @@ dependencies {
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.5.4'
     compileOnly "org.ow2.asm:asm-tree:9.8"
 
+    compileOnly ("dev.isxander:yet-another-config-lib:${project.yacl_version}-fabric") {
+        transitive = false
+    }
+
 //    implementation("net.blay09.mods:balm-common:${balm_version}") {
 //        changing = balm_version.endsWith('SNAPSHOT')
 //    }

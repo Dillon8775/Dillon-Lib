@@ -8,6 +8,7 @@ import net.dillon.dillonlib.platform.Platforms;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.nio.file.Path;
 import java.util.function.Consumer;
 
 /**
@@ -79,6 +80,16 @@ public abstract class BaseOptions<T> {
      */
     public String configDir() {
         return "";
+    }
+
+    /**
+     * @return the file path for this instance.
+     */
+    public Path getFilePath() {
+        return Platforms.getUniversalPlatform().configDir()
+                .toFile().toPath()
+                .resolve(configDir())
+                .resolve(getFileName());
     }
 
     /**

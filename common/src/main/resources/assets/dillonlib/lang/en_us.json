@@ -33,27 +33,23 @@
 
   "dillonlib.gui.search": "Search...",
 
-  "dillonlib.header.options": "§l§nOptions",
-  "dillonlib.header.other_mods": "§a§l§nDownload Now!",
-
-  "dillonlib.gui.config": "Open DillonLib Config...",
   "dillonlib.gui.mods": "Mods...",
+  "dillonlib.gui.config": "Configure DillonLib...",
+  "dillonlib.gui.more_from_dillon": "More from Dillon...",
+
+  "dillonlib.options.core": "Core",
+  "dillonlib.options.core.tooltip": "Configure core DillonLib features.",
+  "dillonlib.options.mods_button": "Mods Button",
+  "dillonlib.options.mods_button.description": "Display the §dDillon's Mods §fbutton on the title and pause menu screen.\n§7If you decide to disable this, you can still access all of Dillon's Mods via ModMenu.",
+  "dillonlib.options.check_for_updates": "Check for Updates",
+  "dillonlib.options.check_for_updates.description": "Displays update messages for any installed Dillon mod.",
+  "dillonlib.options.factories": "Factories",
+  "dillonlib.options.factories.tooltip": "Configure backend features.",
+  "dillonlib.options.apply_fullbright_if_required": "Apply FullBright if Required",
+  "dillonlib.options.apply_fullbright_if_required.description": "Some of Dillon's mods have a FullBright feature. Those mods utilize this library to apply the feature. Disabling this will prevent any mod from implementing their FullBright feature.",
 
   "dillonlib.option.debug_text_alignment": "Debug Text Alignment",
   "dillonlib.option.debug_text_alignment.description": "Determines the position for the mod's debug text.",
 
-  "dillonlib.command.config_reloaded": "Reloaded %s config(s)!",
-
-  "dillonlib.mod.quality_of_queso": "§6Quality of Queso...",
-  "dillonlib.mod.quality_of_queso.tooltip": "A Fabric/(Neo)Forge mod that adds various different QoL features, including container searching, precise inventory management, cool visual effects, and so much more!",
-  "dillonlib.mod.survival_fly": "Survival Fly...",
-  "dillonlib.mod.survival_fly.tooltip": "A Fabric/(Neo)Forge mod that lets server owners allow players to fly in survival mode.",
-  "dillonlib.mod.simple_keybinds": "§7Simple Keybinds...",
-  "dillonlib.mod.simple_keybinds.tooltip": "A Fabric/(Neo)Forge mod that adds simple(r) keybinds to Minecraft.",
-  "dillonlib.mod.enchantment_transferring": "§6Enchantment Transferring...",
-  "dillonlib.mod.enchantment_transferring.tooltip": "A Fabric mod that lets you transfer enchantments from one item to another.",
-  "dillonlib.mod.the_nofog_mod": "The NoFog Mod...",
-  "dillonlib.mod.the_nofog_mod.tooltip": "A simple Fabric/(Neo)Forge mod that removes Minecraft's annoying fog.",
-  "dillonlib.mod.speedrunner_mod": "§bThe Speedrunner Mod...",
-  "dillonlib.mod.speedrunner_mod.tooltip": "A Fabric mod that makes Minecraft speedrunning, easier."
+  "dillonlib.command.config_reloaded": "Reloaded %s config(s)!"
 }

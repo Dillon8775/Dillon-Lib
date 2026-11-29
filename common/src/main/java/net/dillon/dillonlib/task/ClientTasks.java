@@ -302,6 +302,13 @@ public class ClientTasks {
     /**
      * Opens a link.
      */
+    public static void openLink(Screen screen, String link) {
+        openLink(screen, link, false);
+    }
+
+    /**
+     * Opens a link.
+     */
     public static void openLink(Screen screen, String link, boolean trusted) {
         Minecraft minecraft = getMinecraft();
 
