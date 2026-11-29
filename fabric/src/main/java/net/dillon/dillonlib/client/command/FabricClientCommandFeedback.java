@@ -2,16 +2,17 @@ package net.dillon.dillonlib.client.command;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.annotation.DillType;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Exposure for registering client-side fabric commands.
  * @since 1.3
  */
-@Dill(env = DillEnv.CLIENT, type = DillType.CORE)
-public class FabricClientCommandFeedback implements ClientCommandFeedback {
+@ApiStatus.Internal
+@Dill(env = DillEnv.CLIENT)
+public final class FabricClientCommandFeedback implements ClientCommandFeedback {
     private final FabricClientCommandSource source;
 
     public FabricClientCommandFeedback(FabricClientCommandSource source) {

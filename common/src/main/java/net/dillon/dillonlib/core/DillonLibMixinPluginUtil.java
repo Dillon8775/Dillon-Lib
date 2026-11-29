@@ -3,12 +3,14 @@ package net.dillon.dillonlib.core;
 import net.dillon.dillonlib.mixinplugin.MixinPluginUtil;
 import net.dillon.dillonlib.mixinplugin.PredicateEntry;
 import net.dillon.dillonlib.platform.Platforms;
+import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
-public class DillonLibMixinPluginUtil extends MixinPluginUtil {
+@ApiStatus.Internal
+public final class DillonLibMixinPluginUtil extends MixinPluginUtil {
 
     @Override
     public Logger logger() {

@@ -3,8 +3,10 @@ package net.dillon.dillonlib.platform.mixinsafe;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.platform.info.ModReference;
 import net.neoforged.fml.loading.FMLLoader;
+import org.jetbrains.annotations.ApiStatus;
 
-public class NeoForgeMixinPlatformImpl extends MixinModPlatform {
+@ApiStatus.Internal
+public final class NeoForgeMixinPlatformImpl extends MixinModPlatform {
 
     @Override
     public String modId() {

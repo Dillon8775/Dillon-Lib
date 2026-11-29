@@ -10,8 +10,8 @@ public class DillonLibModReferences {
     public static final ModReference ENCHANTMENT_TRANSFERRING = ModReference.of("enchantmenttransferring");
     public static final ModReference THE_NOFOG_MOD = ModReference.of("nofogmod");
     public static final ModReference SPEEDRUNNER_MOD = ModReference.of("speedrunnermod");
-    public static final ModReference YACL = ModReference.of("yet_another_config_lib_v3");
     public static final ModReference SODIUM = ModReference.of("sodium", "0.9.3-beta.1");
+    protected static final ModReference YACL = ModReference.of("yet_another_config_lib_v3");
 
     public static boolean isModLoaded(ModReference reference) {
         return Platforms.getDillonLibMixinPlatform().isModLoaded(reference);

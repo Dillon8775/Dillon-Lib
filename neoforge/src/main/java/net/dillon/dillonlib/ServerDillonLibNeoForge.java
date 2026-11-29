@@ -9,10 +9,12 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 @Dill(env = DillEnv.DEDICATED_SERVER)
 @Mod(value = DillonLibMain.MOD_ID, dist = Dist.DEDICATED_SERVER)
-public class ServerDillonLibNeoForge {
+public final class ServerDillonLibNeoForge {
 
     public ServerDillonLibNeoForge(ModContainer container, IEventBus modEventBus) {
         modEventBus.addListener(this::serverSetup);

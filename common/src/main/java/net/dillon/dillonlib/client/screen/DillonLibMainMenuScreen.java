@@ -3,7 +3,6 @@ package net.dillon.dillonlib.client.screen;
 import com.mojang.blaze3d.Blaze3D;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.annotation.DillType;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.core.DillonLibModReferences;
 import net.dillon.dillonlib.platform.Platforms;
@@ -18,6 +17,7 @@ import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.CommonColors;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.net.URI;
 import java.util.ArrayList;
@@ -29,8 +29,9 @@ import static net.dillon.dillonlib.widespread.DillonsSprites.DILLONLIB_LOGO;
 /**
  * Opens main configuration for DillonLib.
  */
-@Dill(env = DillEnv.CLIENT, type = DillType.CORE)
-public class DillonLibMainMenuScreen extends DillonLibMenuScreen {
+@ApiStatus.Internal
+@Dill(env = DillEnv.CLIENT)
+public final class DillonLibMainMenuScreen extends DillonLibMenuScreen {
     private final List<AbstractWidget> otherMods = new ArrayList<>();
 
     public DillonLibMainMenuScreen(Screen lastScreen) {

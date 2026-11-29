@@ -10,4 +10,11 @@ public class DillonLibModConfigLibs {
     public static boolean isLibLoaded(ModConfigLib lib) {
         return Platforms.getDillonLibMixinPlatform().isModLoaded(lib.reference());
     }
+
+    /**
+     * @return if {@code YACL} is loaded.
+     */
+    public static boolean isYaclLoaded() {
+        return DillonLibModConfigLibs.isLibLoaded(YACL);
+    }
 }

@@ -22,6 +22,7 @@
 ### mixin addition
 ### button navigation with tab nwo works
 ### one config bridge
+### BasicConditionalMixinPlugin
 
 ### New Class Locations and Names
 - *Renamed* Texts class -> `DillonsTexts`, CommonSprites -> `DillonsSprites`.

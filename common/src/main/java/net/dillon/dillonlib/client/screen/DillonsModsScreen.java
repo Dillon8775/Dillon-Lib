@@ -5,7 +5,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.annotation.DillType;
 import net.dillon.dillonlib.client.component.GridBuilder;
 import net.dillon.dillonlib.client.component.PlatformMenuButton;
 import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
@@ -23,6 +22,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,8 +30,9 @@ import java.util.List;
 /**
  * Displays all of Dillon's platform menu buttons to configure each mod.
  */
-@Dill(env = DillEnv.CLIENT, type = DillType.CORE)
-public class DillonsModsScreen extends DillonLibScreen {
+@ApiStatus.Internal
+@Dill(env = DillEnv.CLIENT)
+public final class DillonsModsScreen extends DillonLibScreen {
     private final HeaderAndFooterLayout headerAndFooter = new HeaderAndFooterLayout(this);
     private final Int2ObjectMap<List<PlatformMenuButton>> buttons = new Int2ObjectOpenHashMap<>();
     private final List<PlatformMenuButton> orderedButtons = getOrderedButtons();

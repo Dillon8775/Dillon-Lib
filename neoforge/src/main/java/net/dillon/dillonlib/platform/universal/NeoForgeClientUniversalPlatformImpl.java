@@ -4,9 +4,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
 import net.minecraft.client.KeyMapping;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 @Dill(env = DillEnv.CLIENT)
-public class NeoForgeClientUniversalPlatformImpl extends ClientUniversalModPlatform {
+public final class NeoForgeClientUniversalPlatformImpl extends ClientUniversalModPlatform {
 
     // For NeoForge, you must use RegisterKeyMappingsEvent manually to register the created keybind. This is done automatically for any keybind in NeoForgeClientEvents.
     @Override

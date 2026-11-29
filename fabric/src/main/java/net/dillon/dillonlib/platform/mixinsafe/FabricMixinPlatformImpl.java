@@ -7,8 +7,10 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.VersionParsingException;
 import net.fabricmc.loader.api.metadata.version.VersionPredicate;
+import org.jetbrains.annotations.ApiStatus;
 
-public class FabricMixinPlatformImpl extends MixinModPlatform {
+@ApiStatus.Internal
+public final class FabricMixinPlatformImpl extends MixinModPlatform {
 
     @Override
     public String modId() {

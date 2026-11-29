@@ -6,7 +6,7 @@
   },
   "compatibilityLevel": "JAVA_25",
   "package": "net.dillon.dillonlib.mixin",
-  "plugin": "net.dillon.dillonlib.mixin.ConditionalMixinPlugin",
+  "plugin": "net.dillon.dillonlib.mixin.NeoForgeConditionalMixinPlugin",
   "client": [
     "client.NeoForgeOptionInstanceMixin"
   ],

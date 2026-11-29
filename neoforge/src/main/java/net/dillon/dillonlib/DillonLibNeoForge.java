@@ -5,16 +5,13 @@ import net.dillon.dillonlib.platform.universal.NeoForgeUniversalPlatformImpl;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 @Mod(DillonLibMain.MOD_ID)
 public final class DillonLibNeoForge {
 
     public DillonLibNeoForge(ModContainer container, IEventBus modEventBus) {
-        modEventBus.addListener((ServerTickEvent event) -> {
-            DillonLibMain.Events.layCommonTicking();
-        });
-
         modEventBus.addListener(NeoForgeUniversalPlatformImpl::addItemsToTab);
         NeoForgeUniversalPlatformImpl.ITEM_GROUPS.register(modEventBus);
 

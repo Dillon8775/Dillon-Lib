@@ -1,14 +1,19 @@
 package net.dillon.dillonlib.platform.client;
 
 import com.mojang.brigadier.CommandDispatcher;
+import net.dillon.dillonlib.annotation.Dill;
+import net.dillon.dillonlib.annotation.DillEnv;
 import net.dillon.dillonlib.client.command.ClientCommandFeedback;
 import net.dillon.dillonlib.core.DillonLibClient;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.minecraft.commands.CommandBuildContext;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.Function;
 
-public class FabricClientPlatformImpl extends ClientModPlatform {
+@ApiStatus.Internal
+@Dill(env = DillEnv.CLIENT)
+public final class FabricClientPlatformImpl extends ClientModPlatform {
 
     @Override
     public String modId() {

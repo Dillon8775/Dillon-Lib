@@ -1,5 +1,7 @@
 package net.dillon.dillonlib.util;
 
+import net.dillon.dillonlib.core.DillonLibModConfigLibs;
+
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.*;
@@ -19,6 +21,10 @@ public class YaclOneConfigBridge {
      * Creates an initial parse bridge for a {@code YACl} screen to a {@code OneConfig} screen.
      */
     public static void createInitialParseBridge(String modId, Supplier<Object> yaclInstance) {
+        if (!DillonLibModConfigLibs.isLibLoaded(DillonLibModConfigLibs.YACL)) {
+            return;
+        }
+
         modsToParse.put(modId, yaclInstance);
     }
 

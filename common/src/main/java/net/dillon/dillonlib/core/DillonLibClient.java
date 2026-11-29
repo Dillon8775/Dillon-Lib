@@ -3,7 +3,6 @@ package net.dillon.dillonlib.core;
 import com.mojang.brigadier.CommandDispatcher;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.annotation.DillType;
 import net.dillon.dillonlib.client.command.ClientCommandFeedback;
 import net.dillon.dillonlib.client.command.ReloadConfigCommand;
 import net.dillon.dillonlib.client.component.PlatformMenuButton;
@@ -21,6 +20,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
 import java.util.Map;
@@ -33,8 +33,9 @@ import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 /**
  * {@code Client} initialization entrypoint for DillonLib.
  */
-@Dill(env = DillEnv.CLIENT, type = DillType.CORE)
-public class DillonLibClient {
+@ApiStatus.Internal
+@Dill(env = DillEnv.CLIENT)
+public final class DillonLibClient {
 
     /**
      * Initializes the {@code client-side} of DillonLib.

@@ -3,8 +3,10 @@ package net.dillon.dillonlib.platform;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.platform.info.Platform;
 import net.dillon.dillonlib.platform.info.Release;
+import org.jetbrains.annotations.ApiStatus;
 
-public class FabricModImpl extends ModPlatform {
+@ApiStatus.Internal
+public final class FabricModImpl extends ModPlatform {
 
     @Override
     public String modId() {

@@ -13,6 +13,7 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,7 +24,8 @@ import java.util.Locale;
 /**
  * {@code Main} initialization entrypoint for DillonLib.
  */
-public class DillonLibMain {
+@ApiStatus.Internal
+public final class DillonLibMain {
     public static final String MOD_ID = "dillonlib";
     public static final Logger LOGGER = LoggerFactory.getLogger("DillonLib/Main");
     public static final ModInfo MOD_INFO = ModInfo.create(

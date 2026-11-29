@@ -11,12 +11,14 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import org.jetbrains.annotations.ApiStatus;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 
+@ApiStatus.Internal
 @Dill(env = DillEnv.CLIENT)
 @Mod(value = DillonLibMain.MOD_ID, dist = Dist.CLIENT)
-public class ClientDillonLibNeoForge {
+public final class ClientDillonLibNeoForge {
 
     public ClientDillonLibNeoForge(ModContainer container, IEventBus modEventBus) {
         container.registerExtensionPoint(

@@ -2,14 +2,13 @@ package net.dillon.dillonlib.client.util;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.annotation.DillType;
 import net.minecraft.util.StringRepresentable;
 
 /**
  * Enum class for determining side for mod debug text.
  * @since 1.3
  */
-@Dill(env = DillEnv.CLIENT, type = DillType.UNIVERSAL)
+@Dill(env = DillEnv.CLIENT)
 public enum DebugTextAlignment implements StringRepresentable {
     AUTO("Auto"),
     LEFT("Left"),

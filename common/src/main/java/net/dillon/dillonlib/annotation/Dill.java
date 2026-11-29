@@ -8,6 +8,4 @@ package net.dillon.dillonlib.annotation;
 public @interface Dill {
     /// Specifies the environment (or env) for the annotated class
     DillEnv env();
-    /// Specifies the type for the annotated class. Default = universal because all classes used outside of this library should be annotated with universal
-    DillType type() default DillType.UNIVERSAL;
 }

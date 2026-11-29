@@ -1,24 +1,23 @@
 package net.dillon.dillonlib.platform.universal;
 
-import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.factory.item.SimpleItemGroupFactory;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Path;
 import java.util.function.Supplier;
 
-public class FabricUniversalPlatformImpl extends UniversalModPlatform {
+@ApiStatus.Internal
+public final class FabricUniversalPlatformImpl extends UniversalModPlatform {
 
     @Override
     public @NotNull Path configDir() {

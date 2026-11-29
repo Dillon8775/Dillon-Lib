@@ -3,7 +3,6 @@ package net.dillon.dillonlib.client.command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.annotation.DillType;
 import net.dillon.dillonlib.core.DillonLibOptions;
 import net.dillon.dillonlib.util.BaseOptions;
 import net.minecraft.network.chat.Component;
@@ -15,7 +14,7 @@ import java.util.function.Function;
 /**
  * A command to reload an instance of a {@link BaseOptions} instance.
  */
-@Dill(env = DillEnv.CLIENT, type = DillType.UNIVERSAL)
+@Dill(env = DillEnv.CLIENT)
 public class ReloadConfigCommand {
     private static final List<Reloadable> reloadables = new ArrayList<>();
 

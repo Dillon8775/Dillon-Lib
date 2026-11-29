@@ -3,18 +3,19 @@ package net.dillon.dillonlib.core;
 import com.mojang.brigadier.CommandDispatcher;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.annotation.DillType;
 import net.dillon.dillonlib.platform.Platforms;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
 
 /**
  * {@code Server} initialization entrypoint for DillonLib.
  */
-@Dill(env = DillEnv.DEDICATED_SERVER, type = DillType.CORE)
-public class DillonLibServer {
+@ApiStatus.Internal
+@Dill(env = DillEnv.DEDICATED_SERVER)
+public final class DillonLibServer {
 
     /**
      * Initializes the {@code server-side} of DillonLib.

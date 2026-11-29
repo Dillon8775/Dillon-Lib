@@ -12,10 +12,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 @Dill(env = DillEnv.CLIENT)
 @EventBusSubscriber(modid = DillonLibMain.MOD_ID, value = Dist.CLIENT)
-public class NeoForgeClientEvents {
+public final class NeoForgeClientEvents {
 
     @SubscribeEvent
     public static void registerKeybindings(RegisterKeyMappingsEvent event) {

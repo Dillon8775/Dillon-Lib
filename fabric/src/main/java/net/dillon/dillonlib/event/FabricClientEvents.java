@@ -8,9 +8,11 @@ import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.task.ClientTasks;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 @Dill(env = DillEnv.CLIENT)
-public class FabricClientEvents {
+public final class FabricClientEvents {
 
     public static void registerFabricClientEvents() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> {

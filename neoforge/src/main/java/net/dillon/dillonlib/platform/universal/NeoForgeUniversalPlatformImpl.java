@@ -14,6 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Path;
@@ -23,7 +24,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-public class NeoForgeUniversalPlatformImpl extends UniversalModPlatform {
+@ApiStatus.Internal
+public final class NeoForgeUniversalPlatformImpl extends UniversalModPlatform {
     public static final DeferredRegister<CreativeModeTab> ITEM_GROUPS = DeferredRegister.create(
             Registries.CREATIVE_MODE_TAB,
             DillonLibMain.MOD_ID
@@ -59,20 +61,13 @@ public class NeoForgeUniversalPlatformImpl extends UniversalModPlatform {
     }
 
     @Override
-    public void tickScheduledTasks() {
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
-            DillonLibMain.Events.tickCommonScheduledTasks(event.getServer());
-        });
-    }
-
-    @Override
     public void registerItemGroup(SimpleItemGroupFactory simpleItemGroup) {
         try {
             ITEM_GROUPS.register(
                     simpleItemGroup.id().getPath(),
                     () -> CreativeModeTab.builder()
                             .title(Component.translatable("itemGroup." + simpleItemGroup.id().getNamespace() + "." + simpleItemGroup.id().getPath()))
-                            .icon(() -> new ItemStack(simpleItemGroup.icon()))
+                            .icon(() -> new ItemStack(simpleItemGroup.icon().get()))
                             .displayItems((parameters, output) -> {
                                 simpleItemGroup.entries().get().forEach(output::accept);
                             })

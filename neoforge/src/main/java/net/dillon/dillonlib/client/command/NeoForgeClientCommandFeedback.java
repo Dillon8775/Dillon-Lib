@@ -2,16 +2,17 @@ package net.dillon.dillonlib.client.command;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.annotation.DillType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Exposure for registering client-side neoforge commands.
  * @since 1.3
  */
-@Dill(env = DillEnv.CLIENT, type = DillType.CORE)
-public class NeoForgeClientCommandFeedback implements ClientCommandFeedback {
+@ApiStatus.Internal
+@Dill(env = DillEnv.CLIENT)
+public final class NeoForgeClientCommandFeedback implements ClientCommandFeedback {
     private final CommandSourceStack source;
 
     public NeoForgeClientCommandFeedback(CommandSourceStack source) {

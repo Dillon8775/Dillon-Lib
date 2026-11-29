@@ -8,7 +8,7 @@ import java.util.List;
  * <p>If the mapped boolean returns {@code true}, the every mapped mixin class id should be {@code disabled.}</p>
  * @since 1.0
  */
-public class PredicateEntry {
+public final class PredicateEntry {
     private final String[] mixins;
     private final boolean condition;
     private final String reason;

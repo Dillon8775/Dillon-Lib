@@ -1,6 +1,7 @@
 package net.dillon.dillonlib.mixin;
 
 import net.dillon.dillonlib.core.DillonLibMixinPluginUtil;
+import org.jetbrains.annotations.ApiStatus;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -8,7 +9,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
-public class ConditionalMixinPlugin implements IMixinConfigPlugin {
+@ApiStatus.Internal
+public final class NeoForgeConditionalMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {

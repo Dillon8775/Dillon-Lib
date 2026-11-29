@@ -6,9 +6,12 @@ import net.dillon.dillonlib.platform.Platforms;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 @EventBusSubscriber(modid = DillonLibMain.MOD_ID)
-public class NeoForgeCommonEvents {
+public final class NeoForgeCommonEvents {
 
     @SubscribeEvent
     public static void registerCommands(RegisterCommandsEvent dispatcher) {
@@ -17,5 +20,10 @@ public class NeoForgeCommonEvents {
         if (Platforms.getUniversalPlatform().isEnvironmentServer()) {
             DillonLibServer.Events.registerAllServerCommands(dispatcher.getDispatcher(), dispatcher.getBuildContext());
         }
+    }
+
+    @SubscribeEvent
+    public static void registerTick(ServerTickEvent event) {
+        DillonLibMain.Events.layCommonTicking();
     }
 }

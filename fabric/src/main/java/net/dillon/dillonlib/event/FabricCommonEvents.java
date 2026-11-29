@@ -3,8 +3,10 @@ package net.dillon.dillonlib.event;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import org.jetbrains.annotations.ApiStatus;
 
-public class FabricCommonEvents {
+@ApiStatus.Internal
+public final class FabricCommonEvents {
 
     public static void registerFabricCommonEvents() {
         CommandRegistrationCallback.EVENT.register((commandDispatcher, commandRegistryAccess, registrationEnvironment) -> {
