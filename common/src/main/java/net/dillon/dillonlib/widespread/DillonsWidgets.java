@@ -65,7 +65,7 @@ public class DillonsWidgets {
     /**
      * Creates a {@link FocusableTextWidget} with version text for a mod.
      */
-    public static AbstractWidget createVersionLabel(ModInfo info, WidgetsImpl widgets) {
+    public static FocusableTextWidget createVersionLabel(ModInfo info, WidgetsImpl widgets) {
         FocusableTextWidget focusableTextWidget = FocusableTextWidget.builder(
                 Component.translatable("dillonlib.version", info.version()),
                 getFont()

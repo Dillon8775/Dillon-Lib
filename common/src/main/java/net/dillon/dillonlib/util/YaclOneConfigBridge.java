@@ -1,5 +1,7 @@
 package net.dillon.dillonlib.util;
 
+import net.dillon.dillonlib.annotation.Reg;
+import net.dillon.dillonlib.annotation.Registerable;
 import net.dillon.dillonlib.core.DillonLibModConfigLibs;
 
 import java.lang.reflect.Method;
@@ -20,6 +22,7 @@ public class YaclOneConfigBridge {
     /**
      * Creates an initial parse bridge for a {@code YACl} screen to a {@code OneConfig} screen.
      */
+    @Registerable(reg = Reg.CLIENT_INITIALIZER)
     public static void createInitialParseBridge(String modId, Supplier<Object> yaclInstance) {
         if (!DillonLibModConfigLibs.isLibLoaded(DillonLibModConfigLibs.YACL)) {
             return;

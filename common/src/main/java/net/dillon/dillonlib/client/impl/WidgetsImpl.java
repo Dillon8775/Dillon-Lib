@@ -50,8 +50,8 @@ public interface WidgetsImpl {
      * @param y the widget's y position
      * @return the supplied widget
      */
-    default AbstractWidget createWidget(
-            AbstractWidget widget,
+    default <T extends AbstractWidget> T createWidget(
+            T widget,
             BooleanSupplier shouldBeActive,
             Function<Boolean, Component> tooltip,
             IntSupplier x,
@@ -72,8 +72,8 @@ public interface WidgetsImpl {
     /**
      * Creates a widget with custom active state and tooltip.
      */
-    default AbstractWidget createWidget(
-            AbstractWidget widget,
+    default <T extends AbstractWidget> T createWidget(
+            T widget,
             BooleanSupplier shouldBeActive,
             Function<Boolean, Component> tooltip
     ) {
@@ -89,8 +89,8 @@ public interface WidgetsImpl {
     /**
      * Creates a widget with custom active state and no tooltip.
      */
-    default AbstractWidget createWidget(
-            AbstractWidget widget,
+    default <T extends AbstractWidget> T createWidget(
+            T widget,
             BooleanSupplier shouldBeActive
     ) {
         return createWidget(
@@ -103,8 +103,8 @@ public interface WidgetsImpl {
     /**
      * Creates an always-active widget with a tooltip.
      */
-    default AbstractWidget createWidget(
-            AbstractWidget widget,
+    default <T extends AbstractWidget> T createWidget(
+            T widget,
             Component tooltip
     ) {
         return createWidget(
@@ -117,8 +117,8 @@ public interface WidgetsImpl {
     /**
      * Creates an always-active widget with a conditional tooltip.
      */
-    default AbstractWidget createWidget(
-            AbstractWidget widget,
+    default <T extends AbstractWidget> T createWidget(
+            T widget,
             Function<Boolean, Component> tooltip
     ) {
         return createWidget(
@@ -131,7 +131,7 @@ public interface WidgetsImpl {
     /**
      * Creates an always-active widget with no tooltip.
      */
-    default AbstractWidget createWidget(AbstractWidget widget) {
+    default <T extends AbstractWidget> T createWidget(T widget) {
         return createWidget(
                 widget,
                 () -> true
@@ -141,8 +141,8 @@ public interface WidgetsImpl {
     /**
      * Creates a widget with custom active state and position.
      */
-    default AbstractWidget createWidget(
-            AbstractWidget widget,
+    default <T extends AbstractWidget> T createWidget(
+            T widget,
             BooleanSupplier shouldBeActive,
             IntSupplier x,
             IntSupplier y
@@ -159,8 +159,8 @@ public interface WidgetsImpl {
     /**
      * Creates an always-active widget with a custom tooltip and position.
      */
-    default AbstractWidget createWidget(
-            AbstractWidget widget,
+    default <T extends AbstractWidget> T createWidget(
+            T widget,
             Function<Boolean, Component> tooltip,
             IntSupplier x,
             IntSupplier y
@@ -177,8 +177,8 @@ public interface WidgetsImpl {
     /**
      * Creates an always-active widget with a custom position.
      */
-    default AbstractWidget createWidget(
-            AbstractWidget widget,
+    default <T extends AbstractWidget> T createWidget(
+            T widget,
             IntSupplier x,
             IntSupplier y
     ) {

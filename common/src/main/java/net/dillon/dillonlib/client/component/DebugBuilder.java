@@ -2,6 +2,8 @@ package net.dillon.dillonlib.client.component;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
+import net.dillon.dillonlib.annotation.Reg;
+import net.dillon.dillonlib.annotation.Registerable;
 import net.dillon.dillonlib.client.util.DebugTextAlignment;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.mixin.accessor.DebugGroupBuilderAccessor;
@@ -77,6 +79,7 @@ public class DebugBuilder extends DebugGroup.Builder {
     /**
      * Creates a default profile upon game launch for modded debug huds.
      */
+    @Registerable(reg = Reg.CLIENT_PLATFORM)
     public static void createCustomProfile(Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus> profile) {
         customProfiles.putAll(profile);
     }
@@ -84,6 +87,7 @@ public class DebugBuilder extends DebugGroup.Builder {
     /**
      * Creates a default profile upon game launch for modded debug huds using a list of {@link LibDebugScreenEntry}.
      */
+    @Registerable(reg = Reg.CLIENT_PLATFORM)
     public static void createCustomProfile(List<LibDebugScreenEntry> debugScreenEntryWithStatuses) {
         Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus> map = new HashMap<>();
         debugScreenEntryWithStatuses.forEach(debugScreenEntryWithStatus -> map.put(debugScreenEntryWithStatus.entry(), debugScreenEntryWithStatus.status()));

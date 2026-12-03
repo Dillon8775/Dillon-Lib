@@ -13,8 +13,6 @@ public final class FabricCommonEvents {
             DillonLibMain.Events.registerAllCommonCommands(commandDispatcher, commandRegistryAccess);
         });
 
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            DillonLibMain.Events.layCommonTicking();
-        });
+        ServerTickEvents.END_SERVER_TICK.register(DillonLibMain.Events::layCommonTicking);
     }
 }

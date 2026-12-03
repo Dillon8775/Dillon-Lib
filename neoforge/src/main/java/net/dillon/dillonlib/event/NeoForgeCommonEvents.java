@@ -24,6 +24,6 @@ public final class NeoForgeCommonEvents {
 
     @SubscribeEvent
     public static void registerTick(ServerTickEvent event) {
-        DillonLibMain.Events.layCommonTicking();
+        DillonLibMain.Events.layCommonTicking(event.getServer());
     }
 }

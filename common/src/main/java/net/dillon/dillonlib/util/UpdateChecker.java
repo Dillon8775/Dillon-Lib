@@ -16,8 +16,7 @@ import java.util.concurrent.ExecutionException;
  * A utility to see if your mod needs an update.
  */
 public class UpdateChecker {
-    private static final HttpClient HTTP_CLIENT =
-            HttpClient.newHttpClient();
+    private static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient();
 
     /**
      * Checks Modrinth for an update.

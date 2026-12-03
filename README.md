@@ -10,15 +10,14 @@ Cross-platform API providing resuable utilities, such as platform abstraction, m
 
 Provides all information required to create a mod on multiple modding platforms (ex. Fabric, Forge and NeoForge).
 
-Provides other resources, including:
-- Factories, which auto-registers certain behaviors for certain types of objects
-- Memory-stored player data, based on UUID
+Provides other essential resources, including:
 - Sound files for Dillon's mods
 - Easy-to-use mixin predicates
 - Scheduled tasks that run within the Minecraft server tick
-- Simple permissions getter and screen builders
-- Tick calculators
+- Screen and button builders
+- Advanced tick calculators
 - A clean options system
+- Memory-stored player data, based on UUID
 - Common texts and client-side operations and modern-styled widget lists
 
 DillonLib does not require any other outside resources or mods, other than [Fabric API](https://modrinth.com/mod/fabric-api) (for fabric users).

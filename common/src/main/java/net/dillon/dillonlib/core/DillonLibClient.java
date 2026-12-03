@@ -11,7 +11,6 @@ import net.dillon.dillonlib.client.config.ConfigurationScreen;
 import net.dillon.dillonlib.client.screen.DillonsModsScreen;
 import net.dillon.dillonlib.factory.ClientFactories;
 import net.dillon.dillonlib.platform.Platforms;
-import net.dillon.dillonlib.platform.client.ClientModPlatform;
 import net.dillon.dillonlib.task.ClientTasks;
 import net.dillon.dillonlib.util.YaclOneConfigBridge;
 import net.dillon.dillonlib.widespread.DillonsSprites;
@@ -170,16 +169,19 @@ public final class DillonLibClient {
          * Runs all client tick events for each platform.
          */
         public static void layClientTicking(LocalPlayer localPlayer) {
-            Platforms.forEachClientPlatform(ClientModPlatform::clientRuntimeTick);
+            // Tick for client runtime
+            Platforms.forEachClientPlatform(clientModPlatform -> clientModPlatform.clientRuntimeTick(getMinecraft(), localPlayer));
 
+            // Only tick if game is paused
             if (localPlayer != null) {
                 Platforms.forEachClientPlatform(clientModPlatform -> {
                     if (!getMinecraft().isPaused()) {
-                        clientModPlatform.clientGameTick();
+                        clientModPlatform.clientGameTick(getMinecraft(), localPlayer);
                     }
                 });
             }
 
+            // Tick queued tasks
             DillonLibMain.Events.tickTasks(ClientTasks.getQueuedClientTasks());
         }
     }

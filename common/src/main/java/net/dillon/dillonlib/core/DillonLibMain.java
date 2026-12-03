@@ -2,7 +2,6 @@ package net.dillon.dillonlib.core;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.dillon.dillonlib.factory.Factories;
-import net.dillon.dillonlib.platform.ModPlatform;
 import net.dillon.dillonlib.platform.PlatformLoader;
 import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.dillonlib.platform.info.ModInfo;
@@ -13,6 +12,7 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,10 +40,7 @@ public final class DillonLibMain {
      */
     public static void initialize() {
         DillonLibOptions.INSTANCE.load();
-
         DillonLibMain.commonInitializers().forEach(Runnable::run);
-
-        Platforms.forEachPlatform(ModPlatform::registerables);
 
         int platforms = Platforms.forEachPlatform(modPlatform -> {
             if (!modPlatform.modId().equals(DillonLibMain.MOD_ID)) {
@@ -105,10 +102,10 @@ public final class DillonLibMain {
         /**
          * Runs all universal game ticking events for each platform.
          */
-        public static void layCommonTicking() {
-            Platforms.forEachPlatform(ModPlatform::gameTick);
+        public static void layCommonTicking(MinecraftServer minecraftServer) {
+            Platforms.forEachPlatform(modPlatform -> modPlatform.gameTick(minecraftServer));
 
-            DillonLibMain.Events.tickTasks(CommonTasks.getQueuedCommonTasks());
+            tickTasks(CommonTasks.getQueuedCommonTasks());
         }
 
         /**

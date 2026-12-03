@@ -6,6 +6,7 @@ import net.dillon.dillonlib.platform.info.Release;
 import net.dillon.dillonlib.platform.universal.UniversalModPlatform;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.MinecraftServer;
 
 /**
  * A platform helper class. Can be used for various different calls and functions, and new methods can easily be added in the mod's specified platform.
@@ -41,15 +42,9 @@ public abstract class ModPlatform implements Loadable {
     public abstract Platform platform();
 
     /**
-     * Add registerables, that should be on all environments. Be careful with this method, because you don't want to register events in the wrong place.
-     */
-    public void registerables() {
-    }
-
-    /**
      * Add common game tick events here. The level must be running.
      */
-    public void gameTick() {
+    public void gameTick(MinecraftServer minecraftServer) {
     }
 
     /**

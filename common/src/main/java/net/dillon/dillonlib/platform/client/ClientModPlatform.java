@@ -7,6 +7,7 @@ import net.dillon.dillonlib.client.command.ClientCommandFeedback;
 import net.dillon.dillonlib.client.component.PlatformMenuButton;
 import net.dillon.dillonlib.platform.Loadable;
 import net.dillon.dillonlib.platform.ModPlatform;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandBuildContext;
@@ -38,15 +39,15 @@ public abstract class ClientModPlatform implements Loadable {
     }
 
     /**
-     * Add runtime tick events here. The player does not need to be in a world or server.
+     * Add runtime tick events here. The player does not need to be in a world or server. This code <i>always</i> runs as long as the game is running.
      */
-    public void clientRuntimeTick() {
+    public void clientRuntimeTick(Minecraft minecraft, LocalPlayer localPlayer) {
     }
 
     /**
-     * Add game tick events here. The player must be in a world or server (if the game is paused, these events will not run).
+     * Add game tick events here. The player must be in a world or server (if the game is paused, these events will not run). This code will only run if the player is in a world or server and the game is not paused.
      */
-    public void clientGameTick() {
+    public void clientGameTick(Minecraft minecraft, LocalPlayer localPlayer) {
     }
 
     /**

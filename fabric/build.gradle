@@ -30,6 +30,7 @@ loom {
             getRunDirectory().set(clientDir)
 
             jvmArguments.add("-Ddevauth.enabled=" + "${devauth_enabled}")
+            jvmArguments.add("-XX:+AllowEnhancedClassRedefinition")
         }
         server {
             server()
@@ -45,6 +46,7 @@ loom {
             getDisplayName().set("Test Mod Client")
 
             jvmArguments.add("-Ddevauth.enabled=" + "${devauth_enabled}")
+            jvmArguments.add("-XX:+AllowEnhancedClassRedefinition")
         }
         datagen {
             inherit testmodClient

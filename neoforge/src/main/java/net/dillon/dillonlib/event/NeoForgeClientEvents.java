@@ -12,6 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Internal
@@ -29,5 +30,10 @@ public final class NeoForgeClientEvents {
     @SubscribeEvent
     public static void registerClientCommands(RegisterClientCommandsEvent event) {
         DillonLibClient.Events.registerAllClientCommands(event.getDispatcher(), NeoForgeClientCommandFeedback::new, event.getBuildContext());
+    }
+
+    @SubscribeEvent
+    public static void onClientStarted(ClientStartedEvent event) {
+        DillonLibClient.bridgeYacls();
     }
 }

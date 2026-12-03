@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
 import net.minecraft.client.KeyMapping;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Platform class which always returns the same value for specific platforms, specifically for the client-side.
@@ -11,6 +12,7 @@ import net.minecraft.client.KeyMapping;
  * @see UniversalModPlatform
  */
 @Dill(env = DillEnv.CLIENT)
+@ApiStatus.Internal
 public abstract class ClientUniversalModPlatform {
 
     /**

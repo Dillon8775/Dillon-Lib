@@ -3,6 +3,8 @@ package net.dillon.dillonlib.client.command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
+import net.dillon.dillonlib.annotation.Reg;
+import net.dillon.dillonlib.annotation.Registerable;
 import net.dillon.dillonlib.core.DillonLibOptions;
 import net.dillon.dillonlib.util.BaseOptions;
 import net.minecraft.network.chat.Component;
@@ -22,6 +24,7 @@ public class ReloadConfigCommand {
      * Creates a reloadable config argument.
      * Call this in your mod's main entrypoint, not a loadable instance.
      */
+    @Registerable(reg = Reg.CLIENT_INITIALIZER)
     public static void createReloadable(String argument, BaseOptions<?> instance) {
         createReloadable(argument, List.of(instance));
     }
@@ -30,6 +33,7 @@ public class ReloadConfigCommand {
      * Creates a reloadable config argument.
      * Call this in your mod's main entrypoint, not a loadable instance.
      */
+    @Registerable(reg = Reg.CLIENT_INITIALIZER)
     public static void createReloadable(String argument, List<BaseOptions<?>> instances) {
         reloadables.add(new Reloadable(argument, instances));
     }

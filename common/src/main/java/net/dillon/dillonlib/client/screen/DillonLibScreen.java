@@ -23,7 +23,7 @@ import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 public abstract class DillonLibScreen extends Screen implements WidgetsImpl {
     private final Screen lastScreen;
     private List<WidgetData> widgets;
-    public HeaderAndFooterLayout headerAndFooterLayout = new HeaderAndFooterLayout(this);
+    public HeaderAndFooterLayout headerAndFooterLayout;
 
     public DillonLibScreen(Component title) {
         this(null, title);
@@ -43,6 +43,7 @@ public abstract class DillonLibScreen extends Screen implements WidgetsImpl {
     @Override
     protected final void init() {
         this.widgets = new ArrayList<>();
+        this.headerAndFooterLayout = new HeaderAndFooterLayout(this);
 
         super.init();
         this.widgets();
