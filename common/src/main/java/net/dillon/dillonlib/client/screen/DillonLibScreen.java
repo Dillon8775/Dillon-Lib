@@ -1,5 +1,6 @@
 package net.dillon.dillonlib.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
 import net.dillon.dillonlib.client.impl.WidgetData;
@@ -7,7 +8,9 @@ import net.dillon.dillonlib.client.impl.WidgetsImpl;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import org.lwjgl.sdl.SDLMouse;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +27,7 @@ public abstract class DillonLibScreen extends Screen implements WidgetsImpl {
     private final Screen lastScreen;
     private List<WidgetData> widgets;
     public HeaderAndFooterLayout headerAndFooterLayout;
+    private boolean tabPressed = false;
 
     public DillonLibScreen(Component title) {
         this(null, title);
@@ -80,5 +84,30 @@ public abstract class DillonLibScreen extends Screen implements WidgetsImpl {
     @Override
     public List<WidgetData> widgetData() {
         return this.widgets;
+    }
+
+    /**
+     * Improves logic for screens and tracks the tab pressed variable.
+     */
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (!tabPressed && event.key() == InputConstants.KEY_TAB) {
+            tabPressed = true;
+        }
+
+        return super.keyPressed(event);
+    }
+
+    /**
+     * Improves logic for screens allowing for tab + key so the cursor shows after pressing.
+     */
+    @Override
+    public boolean keyReleased(KeyEvent event) {
+        if (!tabPressed && event.key() == InputConstants.KEY_TAB) {
+            SDLMouse.SDL_ShowCursor();
+            tabPressed = true;
+        }
+
+        return super.keyReleased(event);
     }
 }
