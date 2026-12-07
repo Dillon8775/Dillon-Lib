@@ -1,10 +1,8 @@
-![DillonLib Logo.](https://github.com/Dillon8775/ImageGIFs/blob/universal/9i8dnw.gif?raw=true)
+![DillonLib Logo.](https://github.com/Dillon8775/ImageGIFs/blob/dillon-lib/Dillon.gif?raw=true)
 
 # Base Library/API for Dillon's mods.
 
 Cross-platform API providing resuable utilities, such as platform abstraction, mixin management, configuration systems, factories, and other common modding utilities.
-
----
 
 ## Developer Notes
 
@@ -20,12 +18,12 @@ Provides other essential resources, including:
 - Memory-stored player data, based on UUID
 - Common texts and client-side operations and modern-styled widget lists
 
+---
+
 DillonLib does not require any other outside resources or mods, other than [Fabric API](https://modrinth.com/mod/fabric-api) (for fabric users).
 
 You can view the **[source code](https://github.com/Dillon8775/Dillon-Lib)** for all features and utilities.
 
 Please make sure that your current version of DillonLib is kept up-to-date for all the latest features and utilities.
 
-Created by Dillon8775.
-
-#### All rights reserved unless explicitly stated.
+Created by Dillon8775. All rights reserved unless explicitly stated.
