@@ -2,9 +2,7 @@ package net.dillon.dillonlib.client.config;
 
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.core.DillonLibOptions;
-import net.dillon.dillonlib.util.YaclOneConfigBridge;
 import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.core.DillonLibOptions.getLibInstance;
@@ -55,10 +53,7 @@ public final class ConfigurationScreen {
                                 )
                                 .build()
                 )
-                .save(() -> {
-                    DillonLibOptions.INSTANCE.save();
-                    YaclOneConfigBridge.reparse(DillonLibMain.MOD_ID, configScreen());
-                })
+                .save(DillonLibOptions.INSTANCE::save)
                 .build();
     }
 }

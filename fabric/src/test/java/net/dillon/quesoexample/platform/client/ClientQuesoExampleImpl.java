@@ -2,7 +2,7 @@ package net.dillon.quesoexample.platform.client;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.dillon.dillonlib.client.component.PlatformMenuButton;
-import net.dillon.dillonlib.client.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.ClientCommandFeedback;
 import net.dillon.dillonlib.platform.client.ClientModPlatform;
 import net.dillon.quesoexample.QuesoExampleMod;
 import net.dillon.quesoexample.command.QuesoClientCommand;

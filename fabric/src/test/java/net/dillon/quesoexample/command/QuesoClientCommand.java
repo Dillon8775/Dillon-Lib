@@ -3,7 +3,7 @@ package net.dillon.quesoexample.command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.ClientCommandFeedback;
 import net.minecraft.network.chat.Component;
 
 import java.util.function.Function;

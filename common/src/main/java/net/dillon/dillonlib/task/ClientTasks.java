@@ -325,8 +325,8 @@ public class ClientTasks {
      * @return if the current instance of Minecraft is on a server.
      */
     public static boolean isOnServer() {
-        Minecraft minecraft = getMinecraft();
-        return !minecraft.isLocalServer() && !(minecraft.getCurrentServer() == null);
+        Minecraft minecraft = ClientTasks.getMinecraft();
+        return minecraft != null && !minecraft.isLocalServer() && !(minecraft.getCurrentServer() == null);
     }
 
     /**

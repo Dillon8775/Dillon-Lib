@@ -2,7 +2,7 @@ package net.dillon.dillonlib.event;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.command.NeoForgeClientCommandFeedback;
+import net.dillon.dillonlib.command.NeoForgeClientCommandFeedback;
 import net.dillon.dillonlib.core.DillonLibClient;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.factory.ClientFactories;
@@ -10,10 +10,12 @@ import net.minecraft.client.KeyMapping;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
 import org.jetbrains.annotations.ApiStatus;
+
+import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 
 @ApiStatus.Internal
 @Dill(env = DillEnv.CLIENT)
@@ -33,7 +35,7 @@ public final class NeoForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void onClientStarted(ClientStartedEvent event) {
-        DillonLibClient.bridgeYacls();
+    public static void registerClientTick(ClientTickEvent.Post event) {
+        DillonLibClient.Events.layClientTicking(getLocalPlayer());
     }
 }

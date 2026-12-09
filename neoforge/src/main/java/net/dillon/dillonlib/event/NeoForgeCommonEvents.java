@@ -23,7 +23,7 @@ public final class NeoForgeCommonEvents {
     }
 
     @SubscribeEvent
-    public static void registerTick(ServerTickEvent event) {
+    public static void registerCommonTick(ServerTickEvent.Post event) {
         DillonLibMain.Events.layCommonTicking(event.getServer());
     }
 }

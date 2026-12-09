@@ -1,6 +1,7 @@
 package net.dillon.dillonlib.core;
 
 import com.mojang.brigadier.CommandDispatcher;
+import net.dillon.dillonlib.command.ReloadCommonConfigCommand;
 import net.dillon.dillonlib.factory.Factories;
 import net.dillon.dillonlib.platform.PlatformLoader;
 import net.dillon.dillonlib.platform.Platforms;
@@ -91,6 +92,13 @@ public final class DillonLibMain {
      * Event-handling for all environments of DillonLib.
      */
     public static class Events {
+
+        /**
+         * Registers the {@link ReloadCommonConfigCommand}.
+         */
+        public static void registerReloadCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+            ReloadCommonConfigCommand.i_(dispatcher);
+        }
 
         /**
          * Registers all {@code common} commands.

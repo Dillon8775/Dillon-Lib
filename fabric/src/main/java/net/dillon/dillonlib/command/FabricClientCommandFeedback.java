@@ -1,4 +1,4 @@
-package net.dillon.dillonlib.client.command;
+package net.dillon.dillonlib.command;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;

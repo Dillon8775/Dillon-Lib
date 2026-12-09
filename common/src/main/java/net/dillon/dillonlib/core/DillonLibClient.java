@@ -3,16 +3,14 @@ package net.dillon.dillonlib.core;
 import com.mojang.brigadier.CommandDispatcher;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.command.ClientCommandFeedback;
-import net.dillon.dillonlib.client.command.ReloadConfigCommand;
 import net.dillon.dillonlib.client.component.PlatformMenuButton;
 import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
-import net.dillon.dillonlib.client.config.ConfigurationScreen;
 import net.dillon.dillonlib.client.screen.DillonsModsScreen;
+import net.dillon.dillonlib.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.ReloadClientConfigCommand;
 import net.dillon.dillonlib.factory.ClientFactories;
 import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.dillonlib.task.ClientTasks;
-import net.dillon.dillonlib.util.YaclOneConfigBridge;
 import net.dillon.dillonlib.widespread.DillonsSprites;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ScaledWidgetSprites;
@@ -23,9 +21,7 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
-import java.util.Map;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
 import static net.dillon.dillonlib.task.ClientTasks.openScreen;
@@ -42,10 +38,6 @@ public final class DillonLibClient {
      */
     public static void cInitialize() {
         DillonLibClient.clientInitializers().forEach(Runnable::run);
-
-        if (DillonLibModConfigLibs.isYaclLoaded()) {
-            YaclOneConfigBridge.createInitialParseBridge(DillonLibMain.MOD_ID, ConfigurationScreen::configScreen);
-        }
 
         int clientPlatforms = Platforms.forEachClientPlatform(clientModPlatform -> {
             if (!clientModPlatform.modId().equals(DillonLibMain.MOD_ID)) {
@@ -65,21 +57,6 @@ public final class DillonLibClient {
     private static List<Runnable> clientInitializers() {
         return List.of(
                 ClientFactories::i_
-        );
-    }
-
-    /**
-     * Bridges all {@code YACL} to parse.
-     */
-    public static void bridgeYacls() {
-        // Stop if not loaded
-        if (!YaclOneConfigBridge.loaded()) {
-            return;
-        }
-
-        Map<String, Supplier<Object>> modsToParse = YaclOneConfigBridge.getModsToParse();
-        modsToParse.entrySet().removeIf(entry ->
-                YaclOneConfigBridge.parse(entry.getKey(), entry.getValue().get())
         );
     }
 
@@ -152,10 +129,10 @@ public final class DillonLibClient {
     public static class Events {
 
         /**
-         * Registers the {@link ReloadConfigCommand}.
+         * Registers the {@link ReloadClientConfigCommand}.
          */
         public static <S> void registerReloadCommand(CommandDispatcher<S> dispatcher, Function<S, ClientCommandFeedback> feedback) {
-            dispatcher.register(ReloadConfigCommand.i_(feedback));
+            dispatcher.register(ReloadClientConfigCommand.i_(feedback));
         }
 
         /**

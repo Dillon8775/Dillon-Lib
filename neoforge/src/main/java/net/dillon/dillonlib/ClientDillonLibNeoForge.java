@@ -9,11 +9,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.jetbrains.annotations.ApiStatus;
-
-import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 
 @ApiStatus.Internal
 @Dill(env = DillEnv.CLIENT)
@@ -25,10 +22,6 @@ public final class ClientDillonLibNeoForge {
                 IConfigScreenFactory.class,
                 (mc, parent) -> new DillonLibMainMenuScreen(parent)
         );
-
-        modEventBus.addListener((ClientTickEvent.Post event) -> {
-            DillonLibClient.Events.layClientTicking(getLocalPlayer());
-        });
 
         DillonLibClient.cInitialize();
     }

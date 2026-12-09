@@ -10,9 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -54,7 +52,14 @@ public final class NeoForgeUniversalPlatformImpl extends UniversalModPlatform {
 
     @Override
     public String commonModVersion(String modId) {
-        return ModList.get()
+        ModList modList = ModList.get();
+
+        // ModList is not built yet during early bootstrap (e.g. client registry bootstrap)
+        if (modList == null) {
+            return "unknown";
+        }
+
+        return modList
                 .getModContainerById(modId)
                 .map(c -> c.getModInfo().getVersion().toString().split("\\+", 2)[0])
                 .orElse("unknown");
@@ -66,13 +71,13 @@ public final class NeoForgeUniversalPlatformImpl extends UniversalModPlatform {
             ITEM_GROUPS.register(
                     simpleItemGroup.id().getPath(),
                     () -> CreativeModeTab.builder()
-                            .title(Component.translatable("itemGroup." + simpleItemGroup.id().getNamespace() + "." + simpleItemGroup.id().getPath()))
+                            .title(simpleItemGroup.title())
                             .icon(() -> new ItemStack(simpleItemGroup.icon().get()))
                             .displayItems((parameters, output) -> {
                                 simpleItemGroup.entries().get().forEach(output::accept);
                             })
                             .build());
-        } catch (IllegalArgumentException | IllegalStateException o) { // Stops duplicate groups from being created
+        } catch (IllegalArgumentException | IllegalStateException ignored) { // Stops duplicate groups from being created
         }
     }
 
