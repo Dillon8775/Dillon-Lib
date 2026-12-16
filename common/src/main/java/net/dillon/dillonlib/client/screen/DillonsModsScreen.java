@@ -117,9 +117,16 @@ public final class DillonsModsScreen extends DillonLibScreen {
     }
 
     /**
+     * @return if any platform menu button is registered.
+     */
+    public static boolean hasPlatformMenuButtons() {
+        return !getOrderedButtons().isEmpty();
+    }
+
+    /**
      * @return the list of ordered buttons for each platform.
      */
-    private List<PlatformMenuButton> getOrderedButtons() {
+    private static List<PlatformMenuButton> getOrderedButtons() {
         List<PlatformMenuButton> orderedButtons = new ArrayList<>();
 
         // Add each platform menu button to the list

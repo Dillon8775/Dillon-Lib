@@ -4,7 +4,9 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.dillon.dillonlib.client.component.PlatformMenuButton;
+import net.dillon.dillonlib.client.screen.DillonsModsScreen;
 import net.dillon.dillonlib.core.DillonLibClient;
+import net.dillon.dillonlib.core.DillonLibOptions;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.PauseScreen;
@@ -31,6 +33,10 @@ public class PauseScreenMixin extends Screen {
     @Expression("helper.addChild(iconButtonRow, 2, ?)")
     @Inject(method = "createPauseMenu", at = @At("MIXINEXTRAS:EXPRESSION"))
     private void addQualityOfQuesoButtons(CallbackInfo ci, @Local(name = "iconButtonRow") LinearLayout iconButtonRow) {
+        if (!DillonLibOptions.getLibInstance().core().modsButton || !DillonsModsScreen.hasPlatformMenuButtons()) {
+            return;
+        }
+
         iconButtonRow.addChild(DillonLibClient.configureModsButton(this));
     }
 }

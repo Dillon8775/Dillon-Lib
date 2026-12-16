@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
+import net.dillon.dillonlib.client.screen.DillonsModsScreen;
 import net.dillon.dillonlib.core.DillonLibClient;
 import net.dillon.dillonlib.core.DillonLibOptions;
 import net.minecraft.client.gui.components.SpriteIconButton;
@@ -34,7 +35,7 @@ public abstract class TitleScreenMixin extends Screen {
     @Expression("numberOfButtons = ?")
     @Inject(method = "init", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
     private void adjustAmountOfIconButtons(CallbackInfo ci, @Local(name = "numberOfButtons") LocalIntRef numberOfButtons) {
-        if (!DillonLibOptions.getLibInstance().core().modsButton) {
+        if (!DillonLibOptions.getLibInstance().core().modsButton || !DillonsModsScreen.hasPlatformMenuButtons()) {
             return;
         }
 
@@ -46,7 +47,7 @@ public abstract class TitleScreenMixin extends Screen {
      */
     @Inject(method = "init", at = @At("TAIL"), locals = LocalCapture.CAPTURE_FAILEXCEPTION)
     private void addButtonsAndWarning(CallbackInfo ci, int copyrightWidth, int copyrightX, int spacing, int topPos, int numberOfButtons, int currentButton, SpriteIconButton language, SpriteIconButton accessibility) {
-        if (!DillonLibOptions.getLibInstance().core().modsButton) {
+        if (!DillonLibOptions.getLibInstance().core().modsButton || !DillonsModsScreen.hasPlatformMenuButtons()) {
             return;
         }
 
