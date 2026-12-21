@@ -2,9 +2,10 @@ package net.dillon.dillonlib.client.screen;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.component.DoneButtonBuilder;
-import net.dillon.dillonlib.client.component.GridBuilder;
+import net.dillon.dillonlib.client.component.builder.DoneButtonBuilder;
+import net.dillon.dillonlib.client.component.builder.GridBuilder;
 import net.dillon.dillonlib.client.config.ConfigurationScreen;
+import net.dillon.dillonlib.core.DillonLibClient;
 import net.dillon.dillonlib.task.ClientTasks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -14,11 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.CommonColors;
 import org.jetbrains.annotations.ApiStatus;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import static net.dillon.dillonlib.task.ClientTasks.openLink;
-import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.finalizeHeaderAndFooter;
 
@@ -28,7 +25,6 @@ import static net.dillon.dillonlib.widespread.DillonsWidgets.finalizeHeaderAndFo
 @ApiStatus.Internal
 @Dill(env = DillEnv.CLIENT)
 public final class DillonLibMainMenuScreen extends DillonLibScreen {
-    private final List<AbstractWidget> otherMods = new ArrayList<>();
 
     public DillonLibMainMenuScreen(Screen lastScreen) {
         super(lastScreen, Component.translatable("dillonlib.menu").withStyle(ChatFormatting.LIGHT_PURPLE));
@@ -44,7 +40,7 @@ public final class DillonLibMainMenuScreen extends DillonLibScreen {
         AbstractWidget modsButton = createWidget(
                 Button.builder(Component.translatable("dillonlib.gui.mods")
                                 .withStyle(ChatFormatting.LIGHT_PURPLE),
-                        b -> openScreen(new DillonsModsScreen(this))
+                        b -> DillonLibClient.openDillonsModsScreen(this)
                 ).width(defaultButtonWidth()).build()
         );
 

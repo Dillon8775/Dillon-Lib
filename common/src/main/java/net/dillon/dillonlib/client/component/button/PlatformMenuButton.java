@@ -1,7 +1,8 @@
-package net.dillon.dillonlib.client.component;
+package net.dillon.dillonlib.client.component.button;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
+import net.dillon.dillonlib.client.component.builder.ComponentBuilder;
 import net.minecraft.client.gui.components.SpriteIconButton;
 
 import java.util.Comparator;

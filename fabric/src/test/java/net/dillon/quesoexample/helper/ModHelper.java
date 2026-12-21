@@ -1,6 +1,6 @@
 package net.dillon.quesoexample.helper;
 
-import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
+import net.dillon.dillonlib.client.component.button.UpdatableSpriteButton;
 import net.dillon.quesoexample.screen.QuesoExampleMenuScreen;
 import net.dillon.quesoexample.screen.QuesoExampleScreen;
 import net.minecraft.network.chat.Component;
@@ -17,6 +17,6 @@ public class ModHelper {
                 Identifier.fromNamespaceAndPath("quesoexamplemod", logo),
                 b -> {
                     openScreen(menuScreen ? new QuesoExampleMenuScreen(null) : new QuesoExampleScreen());
-                }).updateSupplier(() -> shouldUpdate).tooltip(() -> Component.literal("YAY")).build();
+                }).updateSupplier(() -> shouldUpdate).message(() -> Component.literal("YAY")).build();
     }
 }

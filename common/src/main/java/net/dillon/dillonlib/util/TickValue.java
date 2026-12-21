@@ -1,6 +1,6 @@
 package net.dillon.dillonlib.util;
 
-import net.dillon.dillonlib.client.component.ComponentBuilder;
+import net.dillon.dillonlib.client.component.builder.ComponentBuilder;
 
 import java.util.StringJoiner;
 

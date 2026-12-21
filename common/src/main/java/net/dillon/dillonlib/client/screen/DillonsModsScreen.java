@@ -5,14 +5,15 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.component.GridBuilder;
-import net.dillon.dillonlib.client.component.PlatformMenuButton;
-import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
+import net.dillon.dillonlib.client.component.builder.GridBuilder;
+import net.dillon.dillonlib.client.component.button.PlatformMenuButton;
+import net.dillon.dillonlib.client.component.button.UpdatableSpriteButton;
 import net.dillon.dillonlib.client.impl.SpriteIconButtonImpl;
-import net.dillon.dillonlib.platform.Platforms;
+import net.dillon.dillonlib.core.DillonLibClient;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.dillon.dillonlib.widespread.DillonsWidgets;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.FocusableTextWidget;
@@ -35,7 +36,7 @@ import java.util.List;
 public final class DillonsModsScreen extends DillonLibScreen {
     private final HeaderAndFooterLayout headerAndFooter = new HeaderAndFooterLayout(this);
     private final Int2ObjectMap<List<PlatformMenuButton>> buttons = new Int2ObjectOpenHashMap<>();
-    private final List<PlatformMenuButton> orderedButtons = getOrderedButtons();
+    private final List<PlatformMenuButton> orderedButtons = DillonLibClient.getOrderedPlatformButtons();
     private AbstractWidget next, previous;
     private int currentPage = 1;
 
@@ -73,6 +74,11 @@ public final class DillonsModsScreen extends DillonLibScreen {
         }
 
         return super.mouseClicked(event, doubleClicked);
+    }
+
+    @Override
+    protected void drawGraphics(GuiGraphicsExtractor graphics) {
+        DillonLibClient.drawDillonLibInfo(graphics, this);
     }
 
     /**
@@ -114,38 +120,6 @@ public final class DillonsModsScreen extends DillonLibScreen {
             currentPage--;
             rebuildWidgets();
         }
-    }
-
-    /**
-     * @return if any platform menu button is registered.
-     */
-    public static boolean hasPlatformMenuButtons() {
-        return !getOrderedButtons().isEmpty();
-    }
-
-    /**
-     * @return the list of ordered buttons for each platform.
-     */
-    private static List<PlatformMenuButton> getOrderedButtons() {
-        List<PlatformMenuButton> orderedButtons = new ArrayList<>();
-
-        // Add each platform menu button to the list
-        Platforms.forEachClientPlatform(clientModPlatform -> {
-            for (PlatformMenuButton p : clientModPlatform.menuButtons()) {
-                if (p == null) {
-                    continue;
-                }
-
-                UpdatableSpriteButton button = p.button();
-                if (button != null && p.visible().getAsBoolean()) {
-                    orderedButtons.add(p);
-                }
-            }
-        });
-
-        // Return the sorted list
-        PlatformMenuButton.sortButtons(orderedButtons);
-        return orderedButtons;
     }
 
     @Override

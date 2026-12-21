@@ -1,7 +1,9 @@
-package net.dillon.dillonlib.client.component;
+package net.dillon.dillonlib.client.component.button;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
+import net.dillon.dillonlib.client.component.builder.ComponentBuilder;
+import net.dillon.dillonlib.client.component.builder.TooltipBuilder;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.sounds.SoundManager;

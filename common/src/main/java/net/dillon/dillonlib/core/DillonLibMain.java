@@ -51,6 +51,7 @@ public final class DillonLibMain {
                 );
             }
         });
+
         int mixinPlatforms = Platforms.forEachMixinPlatform(mixinModPlatform -> {
             if (!mixinModPlatform.modId().equals(DillonLibMain.MOD_ID)) {
                 LOGGER.info("MixinModPlatform loaded with mod ID {} (factories={}, fullBright={})",

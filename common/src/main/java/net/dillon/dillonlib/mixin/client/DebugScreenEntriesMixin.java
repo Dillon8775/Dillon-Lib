@@ -2,7 +2,7 @@ package net.dillon.dillonlib.mixin.client;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.component.DebugBuilder;
+import net.dillon.dillonlib.client.component.builder.DebugBuilder;
 import net.dillon.dillonlib.platform.Platforms;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;

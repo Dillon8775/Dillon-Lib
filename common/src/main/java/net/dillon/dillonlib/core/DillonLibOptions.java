@@ -1,6 +1,7 @@
 package net.dillon.dillonlib.core;
 
 import net.dillon.dillonlib.util.BaseOptions;
+import net.minecraft.util.StringRepresentable;
 
 public class DillonLibOptions {
     public static final DillonLibOptionsHandler INSTANCE = new DillonLibOptionsHandler();
@@ -16,8 +17,9 @@ public class DillonLibOptions {
     }
 
     public static class Core {
-        public boolean modsButton = true;
+        public ModsButton modsButton = ModsButton.ON;
         public boolean checkForUpdates = true;
+        public int selectedMod = 0;
     }
 
     public static class Factories {
@@ -45,6 +47,39 @@ public class DillonLibOptions {
         @Override
         protected Class<DillonLibOptions> getConfigClass() {
             return DillonLibOptions.class;
+        }
+    }
+
+    /**
+     * Mods button option.
+     */
+    public enum ModsButton implements StringRepresentable {
+        ON("ON"),
+        OFF("OFF"),
+        SCROLLABLE_LIST("Scrollable List"),
+        SCROLLABLE_BUTTON("Scrollable Button");
+
+        private final String name;
+
+        ModsButton(final String name) {
+            this.name = name;
+        }
+
+        public boolean enabled() {
+            return this != OFF;
+        }
+
+        public boolean scrollableList() {
+            return this == SCROLLABLE_LIST;
+        }
+
+        public boolean scrollableButton() {
+            return this == SCROLLABLE_BUTTON;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return this.name;
         }
     }
 }

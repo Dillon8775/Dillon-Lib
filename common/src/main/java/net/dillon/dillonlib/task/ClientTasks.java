@@ -3,12 +3,13 @@ package net.dillon.dillonlib.task;
 import com.mojang.blaze3d.Blaze3D;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.component.TextureBuilder;
-import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
+import net.dillon.dillonlib.client.component.button.UpdatableSpriteButton;
 import net.dillon.dillonlib.client.impl.DebugOptionsScreenImpl;
 import net.dillon.dillonlib.core.DillonLibModConfigLibs;
 import net.dillon.dillonlib.mixin.accessor.DebugOptionsScreenAccessor;
 import net.dillon.dillonlib.platform.info.ModConfigLib;
+import net.dillon.dillonlib.platform.info.ModInfo;
 import net.dillon.dillonlib.util.ScheduledTask;
 import net.dillon.dillonlib.widespread.DillonsSprites;
 import net.minecraft.ChatFormatting;
@@ -226,6 +227,13 @@ public class ClientTasks {
      */
     public static void drawUpdateSprite(GuiGraphicsExtractor graphics, int x, int y) {
         TextureBuilder.create(graphics, DillonsSprites.UPDATE_AVAILABLE, x, y, 8, 8).buildAndBlit(true);
+    }
+
+    /**
+     * Draws a mod version and icon in a main menu screen from mod info.
+     */
+    public static void drawModInfo(GuiGraphicsExtractor graphics, Screen menuScreen, ModInfo info, Identifier logo) {
+        drawModInfo(graphics, menuScreen, info.version(), logo, info.hasUpdate());
     }
 
     /**

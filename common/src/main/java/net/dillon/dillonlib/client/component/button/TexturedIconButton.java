@@ -1,7 +1,8 @@
-package net.dillon.dillonlib.client.component;
+package net.dillon.dillonlib.client.component.button;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;

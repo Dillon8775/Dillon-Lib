@@ -1,9 +1,10 @@
-package net.dillon.dillonlib.client.component;
+package net.dillon.dillonlib.client.component.builder;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
 import net.dillon.dillonlib.annotation.Reg;
 import net.dillon.dillonlib.annotation.Registerable;
+import net.dillon.dillonlib.client.component.debug.LibDebugScreenEntry;
 import net.dillon.dillonlib.client.util.DebugTextAlignment;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.mixin.accessor.DebugGroupBuilderAccessor;

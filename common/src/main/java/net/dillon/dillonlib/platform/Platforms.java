@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.ServiceLoader;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
@@ -102,6 +103,51 @@ public class Platforms {
         }
 
         return clientPlatforms.size() - 1;
+    }
+
+    /**
+     * Executes a given task (or method) for all instances {@link ModPlatform} classes, and then returns true or false based on the function passed through.
+     */
+    public static boolean forEachPlatformAndReturn(Function<ModPlatform, Boolean> function) {
+        List<ModPlatform> platforms = collectionOf(ModPlatform.class);
+
+        for (ModPlatform platform : platforms) {
+            if (function.apply(platform)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Executes a given task (or method) for all instances {@link MixinModPlatform} classes, and then returns based on the mixin platforms conditions.
+     */
+    public static boolean forEachMixinPlatformAndReturn(Function<MixinModPlatform, Boolean> function) {
+        List<MixinModPlatform> mixinPlatforms = collectionOf(MixinModPlatform.class);
+
+        for (MixinModPlatform mixinPlatform : mixinPlatforms) {
+            if (function.apply(mixinPlatform)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Executes a given task (or method) for all instances {@link ClientModPlatform} classes, and then returns based on the client platforms conditions.
+     */
+    public static boolean forEachClientPlatformAndReturn(Function<ClientModPlatform, Boolean> function) {
+        List<ClientModPlatform> clientPlatforms = collectionOf(ClientModPlatform.class);
+
+        for (ClientModPlatform clientPlatform : clientPlatforms) {
+            if (function.apply(clientPlatform)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

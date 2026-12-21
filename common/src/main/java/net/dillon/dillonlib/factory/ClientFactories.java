@@ -3,7 +3,7 @@ package net.dillon.dillonlib.factory;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.component.LibDebugScreenEntry;
+import net.dillon.dillonlib.client.component.debug.LibDebugScreenEntry;
 import net.dillon.dillonlib.core.DillonLibMain;
 import net.dillon.dillonlib.platform.Platforms;
 import net.minecraft.client.KeyMapping;

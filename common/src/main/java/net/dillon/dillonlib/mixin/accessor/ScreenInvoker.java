@@ -24,4 +24,7 @@ public interface ScreenInvoker {
 
     @Invoker("repositionElements")
     void refreshWidgets();
+
+    @Invoker("rebuildWidgets")
+    void rebuildAllWidgets();
 }

@@ -37,14 +37,15 @@
   "dillonlib.gui.config": "Configure DillonLib...",
   "dillonlib.gui.more_from_dillon": "More from Dillon...",
 
+  "dillonlib.options.tooltip": "Configure DillonLib.",
   "dillonlib.options.core": "Core",
-  "dillonlib.options.core.tooltip": "Configure core DillonLib features.",
+  "dillonlib.options.core.description": "Configure core DillonLib features.",
   "dillonlib.options.mods_button": "Mods Button",
-  "dillonlib.options.mods_button.description": "Display the §dDillon's Mods §fbutton on the title and pause menu screen.\n§7If you decide to disable this, you can still access all of Dillon's Mods via ModMenu.",
+  "dillonlib.options.mods_button.description": "Display the §dDillon's Mods §fbutton on the title and pause menu screen.",
   "dillonlib.options.check_for_updates": "Check for Updates",
   "dillonlib.options.check_for_updates.description": "Displays update messages for any installed Dillon mod.",
   "dillonlib.options.factories": "Factories",
-  "dillonlib.options.factories.tooltip": "Configure backend features.",
+  "dillonlib.options.factories.description": "Configure backend features.",
   "dillonlib.options.apply_fullbright_if_required": "Apply FullBright if Required",
   "dillonlib.options.apply_fullbright_if_required.description": "Some of Dillon's mods have a FullBright feature. Those mods utilize this library to apply the feature. Disabling this will prevent any mod from implementing their FullBright feature.",
 
