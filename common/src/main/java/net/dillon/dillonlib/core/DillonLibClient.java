@@ -191,7 +191,7 @@ public final class DillonLibClient {
                 () -> anyModHasUpdate,
                 new ScaledWidgetSprites(DillonsSprites.DILLONLIB_LOGO, 16, 16),
                 DillonLibMain.MOD_INFO.hasUpdate()
-                        ? Component.translatable("dillonlib.update_available_message", Component.translatable("dillonlib"))
+                        ? Component.translatable("dillonlib.update_available", Component.translatable("dillonlib"))
                         : tooltip,
                 onPress -> openDillonsModsScreen(lastScreen)
         );
